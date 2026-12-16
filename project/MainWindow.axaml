@@ -1,9 +1,96 @@
-﻿<Window xmlns="https://github.com/avaloniaui"
+﻿
+<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d"
         x:Class="project.MainWindow"
-        Title="project">
-    Welcome to Avalonia!
+        Title="Учёт показателей студента"
+        Width="600" Height="460"
+        MinWidth="500" MinHeight="420"
+        WindowStartupLocation="CenterScreen"
+        RequestedThemeVariant="Light">
+
+    <Window.Styles>
+        <StyleInclude Source="/Styles/Styles1.axaml"/>
+    </Window.Styles>
+
+    <Grid Classes="MainGrid"
+          RowDefinitions="Auto,*,Auto">
+
+        <!-- Заголовок -->
+        <StackPanel Grid.Row="0"
+                    Classes="Header">
+
+            <TextBlock Text="Учёт показателей студента"
+                       Classes="Title"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1"
+              Classes="ContentGrid"
+              RowDefinitions="Auto,Auto,Auto">
+
+
+            <StackPanel Grid.Row="0"
+                        Classes="InputPanel">
+
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto,Auto"
+                      Classes="InputGrid">
+
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                               Text="Фамилия студента:"
+                               Classes="InputLabel"/>
+
+                    <TextBox x:Name="SurnameBox"
+                             Grid.Row="0" Grid.Column="1"
+                             Classes="InputBox"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0"
+                               Text="Вес, кг:"
+                               Classes="InputLabel"/>
+
+                    <TextBox x:Name="WeightBox"
+                             Grid.Row="1" Grid.Column="1"
+                             Classes="InputBox"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0"
+                               Text="Рост, см:"
+                               Classes="InputLabel"/>
+
+                    <TextBox x:Name="HeightBox"
+                             Grid.Row="2" Grid.Column="1"
+                             Classes="InputBox"/>
+
+                </Grid>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1"
+                        Classes="Buttons"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center">
+
+                <Button x:Name="CalculateButton"
+                        Classes="Calculate"
+                        Content="Рассчитать"/>
+
+                <Button x:Name="ClearButton"
+                        Classes="Clear"
+                        Content="Очистить"/>
+
+            </StackPanel>
+
+            <StackPanel Grid.Row="2"
+                        Classes="ResultPanel">
+                <TextBlock Text="Результат:"
+                           Classes="ResultTitle"/>
+                <Border Classes="ResultBorder">
+                    <TextBlock x:Name="ResultText"
+                               Text="Здесь появится результат расчёта."
+                               Classes="ResultText"/>
+                </Border>
+            </StackPanel>
+
+        </Grid>
+    </Grid>
 </Window>
