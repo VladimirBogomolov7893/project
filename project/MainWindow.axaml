@@ -18,7 +18,6 @@
     <Grid Classes="MainGrid"
           RowDefinitions="Auto,*,Auto">
 
-        <!-- Заголовок -->
         <StackPanel Grid.Row="0"
                     Classes="Header">
 
@@ -28,7 +27,7 @@
 
         <Grid Grid.Row="1"
               Classes="ContentGrid"
-              RowDefinitions="Auto,Auto,Auto">
+              RowDefinitions="Auto,Auto,Auto,Auto">
 
 
             <StackPanel Grid.Row="0"
@@ -66,6 +65,30 @@
             </StackPanel>
 
             <StackPanel Grid.Row="1"
+                        Classes="OperationPanel">
+
+                <TextBlock Text="Выберите операцию:"
+                           Classes="ResultTitle"/>
+
+                <RadioButton x:Name="ImtRadio"
+                             GroupName="Operation"
+                             Content="Рассчитать ИМТ"
+                             IsChecked="True"/>
+
+                <RadioButton x:Name="CategoryRadio"
+                             GroupName="Operation"
+                             Content="Определить категорию веса"/>
+
+                <RadioButton x:Name="RecommendedRadio"
+                             GroupName="Operation"
+                             Content="Рассчитать рекомендуемый вес"/>
+
+                <CheckBox x:Name="ExplanationCheck"
+                          Content="Показать пояснение к категории"/>
+
+            </StackPanel>
+
+            <StackPanel Grid.Row="2"
                         Classes="Buttons"
                         Orientation="Horizontal"
                         HorizontalAlignment="Center">
@@ -80,7 +103,7 @@
 
             </StackPanel>
 
-            <StackPanel Grid.Row="2"
+            <StackPanel Grid.Row="3"
                         Classes="ResultPanel">
                 <TextBlock Text="Результат:"
                            Classes="ResultTitle"/>
