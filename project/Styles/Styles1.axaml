@@ -1,4 +1,3 @@
-
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
@@ -35,7 +34,6 @@
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="Margin" Value="5"/>
         <Setter Property="Foreground" Value="#26394D"/>
-        <Setter Property="FontSize" Value="14"/>
     </Style>
 
     <Style Selector="TextBox.InputBox">
@@ -58,21 +56,20 @@
     </Style>
 
     <Style Selector="Button">
-        <Setter Property="Background" Value="#2878D0"/>
-        <Setter Property="Foreground" Value="White"/>
-        <Setter Property="CornerRadius" Value="6"/>
-        <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Width" Value="130"/>
-        <Setter Property="Height" Value="38"/>
+        <Setter Property="Padding" Value="18,10"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Background" Value="#2878C8"/>
+        <Setter Property="Foreground" Value="White"/>
     </Style>
 
-    <Style Selector="Button:pointerover">
+    <Style Selector="Button:pointerover /template/ ContentPresenter">
         <Setter Property="Background" Value="#459AF0"/>
     </Style>
 
-    <Style Selector="Button:pressed">
+    <Style Selector="Button:pressed /template/ ContentPresenter">
         <Setter Property="Background" Value="#16569E"/>
     </Style>
 
@@ -80,7 +77,7 @@
         <Setter Property="Background" Value="#647B91"/>
     </Style>
 
-    <Style Selector="Button.Clear:pointerover">
+    <Style Selector="Button.Clear:pointerover /template/ ContentPresenter">
         <Setter Property="Background" Value="#8199B0"/>
     </Style>
 
@@ -90,7 +87,6 @@
     </Style>
 
     <Style Selector="TextBlock.ResultTitle">
-        <Setter Property="FontSize" Value="16"/>
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="Foreground" Value="#20558A"/>
     </Style>
@@ -106,7 +102,6 @@
 
     <Style Selector="TextBlock.ResultText">
         <Setter Property="Foreground" Value="#26394D"/>
-        <Setter Property="FontSize" Value="14"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
     </Style>
 
@@ -123,6 +118,51 @@
     <Style Selector="CheckBox">
         <Setter Property="Foreground" Value="#26394D"/>
         <Setter Property="Margin" Value="3"/>
+    </Style>
+
+    <!-- Тёмная тема -->
+
+    <Style Selector="Window.Dark Grid.MainGrid">
+        <Setter Property="Background" Value="#17212B"/>
+    </Style>
+
+    <Style Selector="Window.Dark Grid.ContentGrid">
+        <Setter Property="Background" Value="#202D3A"/>
+    </Style>
+
+    <Style Selector="Window.Dark StackPanel.InputPanel">
+        <Setter Property="Background" Value="#273747"/>
+    </Style>
+
+    <Style Selector="Window.Dark TextBlock.InputLabel">
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style Selector="Window.Dark TextBox.InputBox">
+        <Setter Property="Background" Value="#34485C"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderBrush" Value="#647B91"/>
+    </Style>
+
+    <Style Selector="Window.Dark TextBlock.ResultTitle">
+        <Setter Property="Foreground" Value="#8CC5FF"/>
+    </Style>
+
+    <Style Selector="Window.Dark Border.ResultBorder">
+        <Setter Property="Background" Value="#273747"/>
+        <Setter Property="BorderBrush" Value="#647B91"/>
+    </Style>
+
+    <Style Selector="Window.Dark TextBlock.ResultText">
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style Selector="Window.Dark RadioButton">
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style Selector="Window.Dark CheckBox">
+        <Setter Property="Foreground" Value="White"/>
     </Style>
 
 </Styles>

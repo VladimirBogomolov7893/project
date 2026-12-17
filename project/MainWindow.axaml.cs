@@ -1,4 +1,8 @@
-﻿using Avalonia.Controls;
+﻿using System;
+using System.Globalization;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Styling;
 
 namespace project;
 
@@ -9,7 +13,8 @@ public partial class MainWindow : Window
         InitializeComponent();
     }
 
-    private void ClearButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    // Очистка полей
+    private void ClearButton_Click(object? sender, RoutedEventArgs e)
     {
         SurnameBox.Text = "";
         WeightBox.Text = "";
@@ -21,20 +26,32 @@ public partial class MainWindow : Window
         ResultText.Text = "Здесь появится результат расчёта.";
     }
 
-    private void CalculateButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    // Выполнение расчёта
+    private void CalculateButton_Click(object? sender, RoutedEventArgs e)
     {
         string surname = SurnameBox.Text ?? "";
 
-        double weight = double.Parse(WeightBox.Text);
-        double height = double.Parse(HeightBox.Text);
+        if (string.IsNullOrWhiteSpace(surname))
+        {
+            ResultText.Text = "Введите фамилию студента.";
+            return;
+        }
 
-        // Перевод роста в метры
+        if (!TryPositive(WeightBox.Text, out double weight))
+        {
+            ResultText.Text = "Введите корректный положительный вес.";
+            return;
+        }
+
+        if (!TryPositive(HeightBox.Text, out double height))
+        {
+            ResultText.Text = "Введите корректный положительный рост.";
+            return;
+        }
+
         double heightM = height / 100;
-
-        // Расчёт ИМТ
         double imt = weight / (heightM * heightM);
 
-        // Определение категории
         string category;
 
         if (imt < 18.5)
@@ -46,16 +63,17 @@ public partial class MainWindow : Window
         else
             category = "Ожирение";
 
-        // Рекомендуемый вес
         double recommendedWeight = 22 * heightM * heightM;
 
-        // Выбор операции
+        // Расчёт ИМТ
         if (ImtRadio.IsChecked == true)
         {
             ResultText.Text =
                 $"Студент: {surname}\n" +
                 $"Индекс массы тела: {imt:F2}";
         }
+
+        // Определение категории веса
         else if (CategoryRadio.IsChecked == true)
         {
             ResultText.Text =
@@ -66,15 +84,64 @@ public partial class MainWindow : Window
             if (ExplanationCheck.IsChecked == true)
             {
                 ResultText.Text +=
-                    "\n\nПояснение: категория определяется " +
-                    "по значению индекса массы тела.";
+                    "\n\nКатегория определяется по значению ИМТ.";
             }
         }
+
+        // Расчёт рекомендуемого веса
         else if (RecommendedRadio.IsChecked == true)
         {
             ResultText.Text =
                 $"Студент: {surname}\n" +
                 $"Рекомендуемый вес: {recommendedWeight:F2} кг";
         }
+    }
+
+    // Проверка числовых данных
+    private static bool TryPositive(string? text, out double value)
+    {
+        return double.TryParse(
+            text?.Replace(',', '.'),
+            NumberStyles.Float,
+            CultureInfo.InvariantCulture,
+            out value)
+            && double.IsFinite(value)
+            && value > 0;
+    }
+
+    // Выход из программы
+    private void Exit_Click(object? sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
+    // Показать или скрыть панель инструментов
+    private void Toolbar_Click(object? sender, RoutedEventArgs e)
+    {
+        Toolbar.IsVisible = !Toolbar.IsVisible;
+    }
+
+    // Обычный размер текста
+    private void NormalText_Click(object? sender, RoutedEventArgs e)
+    {
+        FontSize = 14;
+    }
+
+    // Крупный размер текста
+    private void LargeText_Click(object? sender, RoutedEventArgs e)
+    {
+        FontSize = 18;
+    }
+
+    // Светлая тема
+    private void LightTheme_Click(object? sender, RoutedEventArgs e)
+    {
+        RequestedThemeVariant = ThemeVariant.Light;
+    }
+
+    // Тёмная тема
+    private void DarkTheme_Click(object? sender, RoutedEventArgs e)
+    {
+        RequestedThemeVariant = ThemeVariant.Dark;
     }
 }

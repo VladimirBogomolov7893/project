@@ -1,121 +1,180 @@
-﻿
-<Window xmlns="https://github.com/avaloniaui"
+﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d"
         x:Class="project.MainWindow"
         Title="Учёт показателей студента"
-        Width="600" Height="460"
-        MinWidth="500" MinHeight="420"
+        Width="600" Height="650"
+        MinWidth="500" MinHeight="600"
         WindowStartupLocation="CenterScreen"
-        RequestedThemeVariant="Light">
+        RequestedThemeVariant="Light"
+        FontSize="14">
 
     <Window.Styles>
         <StyleInclude Source="/Styles/Styles1.axaml"/>
     </Window.Styles>
 
     <Grid Classes="MainGrid"
-          RowDefinitions="Auto,*,Auto">
+      RowDefinitions="Auto,Auto,*">
 
-        <StackPanel Grid.Row="0"
-                    Classes="Header">
+        <Menu Grid.Row="0">
 
-            <TextBlock Text="Учёт показателей студента"
-                       Classes="Title"/>
+            <MenuItem Header="Действия">
+
+                <MenuItem Header="Рассчитать"
+                          Click="CalculateButton_Click"/>
+
+                <MenuItem Header="Очистить"
+                          Click="ClearButton_Click"/>
+
+                <Separator/>
+
+                <MenuItem Header="Выход"
+                          Click="Exit_Click"/>
+
+            </MenuItem>
+
+            <MenuItem Header="Вид">
+
+                <MenuItem Header="Показать / скрыть панель"
+                          Click="Toolbar_Click"/>
+
+                <Separator/>
+
+                <MenuItem Header="Обычный размер текста"
+                          Click="NormalText_Click"/>
+
+                <MenuItem Header="Крупный размер текста"
+                          Click="LargeText_Click"/>
+
+            </MenuItem>
+
+            <MenuItem Header="Настройки">
+
+                <MenuItem Header="Светлая тема"
+                          Click="LightTheme_Click"/>
+
+                <MenuItem Header="Тёмная тема"
+                          Click="DarkTheme_Click"/>
+
+            </MenuItem>
+
+        </Menu>
+
+        <!-- Панель инструментов -->
+
+        <StackPanel x:Name="Toolbar"
+                    Grid.Row="1"
+                    Orientation="Horizontal"
+                    Spacing="10"
+                    Margin="20,10">
+
+            <Button Content="Рассчитать"
+                    Click="CalculateButton_Click"/>
+
+            <Button Classes="Clear"
+                    Content="Очистить"
+                    Click="ClearButton_Click"/>
+
         </StackPanel>
 
-        <Grid Grid.Row="1"
-              Classes="ContentGrid"
-              RowDefinitions="Auto,Auto,Auto,Auto">
+        <!-- Основная часть окна -->
 
+        <ScrollViewer Grid.Row="2">
 
-            <StackPanel Grid.Row="0"
-                        Classes="InputPanel">
+            <Grid x:Name="ContentArea"
+                  Classes="ContentGrid"
+                  RowDefinitions="Auto,Auto,Auto">
 
-                <Grid ColumnDefinitions="Auto,*"
-                      RowDefinitions="Auto,Auto,Auto"
-                      Classes="InputGrid">
+                <!-- Ввод данных -->
 
-                    <TextBlock Grid.Row="0" Grid.Column="0"
-                               Text="Фамилия студента:"
-                               Classes="InputLabel"/>
+                <StackPanel Grid.Row="0"
+                            Classes="InputPanel">
 
-                    <TextBox x:Name="SurnameBox"
-                             Grid.Row="0" Grid.Column="1"
-                             Classes="InputBox"/>
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto,Auto"
+                          Classes="InputGrid">
 
-                    <TextBlock Grid.Row="1" Grid.Column="0"
-                               Text="Вес, кг:"
-                               Classes="InputLabel"/>
+                        <TextBlock Grid.Row="0"
+                                   Grid.Column="0"
+                                   Text="Фамилия студента:"
+                                   Classes="InputLabel"/>
 
-                    <TextBox x:Name="WeightBox"
-                             Grid.Row="1" Grid.Column="1"
-                             Classes="InputBox"/>
+                        <TextBox x:Name="SurnameBox"
+                                 Grid.Row="0"
+                                 Grid.Column="1"
+                                 Classes="InputBox"/>
 
-                    <TextBlock Grid.Row="2" Grid.Column="0"
-                               Text="Рост, см:"
-                               Classes="InputLabel"/>
+                        <TextBlock Grid.Row="1"
+                                   Grid.Column="0"
+                                   Text="Вес, кг:"
+                                   Classes="InputLabel"/>
 
-                    <TextBox x:Name="HeightBox"
-                             Grid.Row="2" Grid.Column="1"
-                             Classes="InputBox"/>
+                        <TextBox x:Name="WeightBox"
+                                 Grid.Row="1"
+                                 Grid.Column="1"
+                                 Classes="InputBox"/>
 
-                </Grid>
-            </StackPanel>
+                        <TextBlock Grid.Row="2"
+                                   Grid.Column="0"
+                                   Text="Рост, см:"
+                                   Classes="InputLabel"/>
 
-            <StackPanel Grid.Row="1"
-                        Classes="OperationPanel">
+                        <TextBox x:Name="HeightBox"
+                                 Grid.Row="2"
+                                 Grid.Column="1"
+                                 Classes="InputBox"/>
 
-                <TextBlock Text="Выберите операцию:"
-                           Classes="ResultTitle"/>
+                    </Grid>
 
-                <RadioButton x:Name="ImtRadio"
-                             GroupName="Operation"
-                             Content="Рассчитать ИМТ"
-                             IsChecked="True"/>
+                </StackPanel>
 
-                <RadioButton x:Name="CategoryRadio"
-                             GroupName="Operation"
-                             Content="Определить категорию веса"/>
+                <!-- Выбор операции -->
 
-                <RadioButton x:Name="RecommendedRadio"
-                             GroupName="Operation"
-                             Content="Рассчитать рекомендуемый вес"/>
+                <StackPanel Grid.Row="1"
+                            Classes="OperationPanel">
 
-                <CheckBox x:Name="ExplanationCheck"
-                          Content="Показать пояснение к категории"/>
+                    <TextBlock Text="Выберите операцию:"
+                               Classes="ResultTitle"/>
 
-            </StackPanel>
+                    <RadioButton x:Name="ImtRadio"
+                                 GroupName="Operation"
+                                 Content="Рассчитать ИМТ"
+                                 IsChecked="True"/>
 
-            <StackPanel Grid.Row="2"
-                        Classes="Buttons"
-                        Orientation="Horizontal"
-                        HorizontalAlignment="Center">
+                    <RadioButton x:Name="CategoryRadio"
+                                 GroupName="Operation"
+                                 Content="Определить категорию веса"/>
 
-                <Button x:Name="CalculateButton"
-                        Classes="Calculate"
-                        Content="Рассчитать"
-                        Click="CalculateButton_Click"/>
+                    <RadioButton x:Name="RecommendedRadio"
+                                 GroupName="Operation"
+                                 Content="Рассчитать рекомендуемый вес"/>
 
-                <Button x:Name="ClearButton"
-                        Classes="Clear"
-                        Content="Очистить"
-                        Click="ClearButton_Click"/>
+                    <CheckBox x:Name="ExplanationCheck"
+                              Content="Показать пояснение к категории"/>
 
-            </StackPanel>
+                </StackPanel>
 
-            <StackPanel Grid.Row="3"
-                        Classes="ResultPanel">
-                <TextBlock Text="Результат:"
-                           Classes="ResultTitle"/>
-                <Border Classes="ResultBorder">
-                    <TextBlock x:Name="ResultText"
-                               Text="Здесь появится результат расчёта."
-                               Classes="ResultText"/>
-                </Border>
-            </StackPanel>
+                <!-- Результат -->
 
-        </Grid>
+                <StackPanel Grid.Row="2"
+                            Classes="ResultPanel">
+
+                    <TextBlock Text="Результат:"
+                               Classes="ResultTitle"/>
+
+                    <Border Classes="ResultBorder">
+
+                        <TextBlock x:Name="ResultText"
+                                   Text="Здесь появится результат расчёта."
+                                   Classes="ResultText"/>
+
+                    </Border>
+
+                </StackPanel>
+
+            </Grid>
+
+        </ScrollViewer>
+
     </Grid>
+
 </Window>
