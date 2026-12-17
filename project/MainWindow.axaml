@@ -95,11 +95,13 @@
 
                 <Button x:Name="CalculateButton"
                         Classes="Calculate"
-                        Content="Рассчитать"/>
+                        Content="Рассчитать"
+                        Click="CalculateButton_Click"/>
 
                 <Button x:Name="ClearButton"
                         Classes="Clear"
-                        Content="Очистить"/>
+                        Content="Очистить"
+                        Click="ClearButton_Click"/>
 
             </StackPanel>
 
