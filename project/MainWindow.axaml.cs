@@ -144,6 +144,33 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         DataContext = this;
     }
 
+    private void Imt_Click(object? sender, RoutedEventArgs e)
+    {
+        IsImt = true;
+        IsCategory = false;
+        IsRecommended = false;
+
+        AutoCalculate();
+    }
+
+    private void Category_Click(object? sender, RoutedEventArgs e)
+    {
+        IsImt = false;
+        IsCategory = true;
+        IsRecommended = false;
+
+        AutoCalculate();
+    }
+
+    private void Recommended_Click(object? sender, RoutedEventArgs e)
+    {
+        IsImt = false;
+        IsCategory = false;
+        IsRecommended = true;
+
+        AutoCalculate();
+    }
+
     private void LoadSettings()
     {
         if (!File.Exists("settings.txt"))
@@ -178,48 +205,6 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         });
     }
 
-    private void Input_TextChanged(object? sender, TextChangedEventArgs e)
-    {
-        AutoCalculate();
-    }
-
-    private void CalculateButton_Click(object? sender, RoutedEventArgs e)
-    {
-        PerformCalculation();
-    }
-
-    private void ClearButton_Click(object? sender, RoutedEventArgs e)
-    {
-        Surname = "";
-        Weight = "";
-        HeightValue = "";
-        IsImt = true;
-        IsCategory = false;
-        IsRecommended = false;
-        Explanation = false;
-        Result = "Здесь появится результат расчёта.";
-    }
-
-    private void Exit_Click(object? sender, RoutedEventArgs e)
-    {
-        Close();
-    }
-
-    private void Toolbar_Click(object? sender, RoutedEventArgs e)
-    {
-        Toolbar.IsVisible = !Toolbar.IsVisible;
-    }
-
-    private void NormalText_Click(object? sender, RoutedEventArgs e)
-    {
-        FontSize = 14;
-    }
-
-    private void LargeText_Click(object? sender, RoutedEventArgs e)
-    {
-        FontSize = 18;
-    }
-
     private async void Settings_Click(object? sender, RoutedEventArgs e)
     {
         SettingsWindow settings = new SettingsWindow(this);
@@ -239,21 +224,36 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private void AutoCalculate()
     {
-        if (string.IsNullOrWhiteSpace(Surname) || 
-            string.IsNullOrWhiteSpace(Weight) || 
-            string.IsNullOrWhiteSpace(HeightValue))
+        if (string.IsNullOrWhiteSpace(Surname))
         {
+            Result = "Введите фамилию студента.";
             return;
         }
 
-        if (!double.TryParse(Weight, out double weight) ||
-            !double.TryParse(HeightValue, out double height) ||
-            weight <= 0 || height <= 0)
+        if (!TryParsePositive(Weight, out _))
         {
+            Result = "Введите вес числом больше нуля.";
+            return;
+        }
+
+        if (!TryParsePositive(HeightValue, out _))
+        {
+            Result = "Введите рост числом больше нуля.";
             return;
         }
 
         PerformCalculation();
+    }
+
+    private static bool TryParsePositive(string value, out double number)
+    {
+        number = 0;
+
+        return (double.TryParse(value, NumberStyles.Float,
+                    CultureInfo.CurrentCulture, out number)
+                || double.TryParse(value, NumberStyles.Float,
+                    CultureInfo.InvariantCulture, out number))
+            && number > 0;
     }
 
     private void PerformCalculation()
@@ -264,11 +264,15 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             return;
         }
 
-        if (!double.TryParse(Weight, out double weight) ||
-            !double.TryParse(HeightValue, out double height) ||
-            weight <= 0 || height <= 0)
+        if (!TryParsePositive(Weight, out double weight))
         {
-            Result = "Введите правильный вес и рост.";
+            Result = "Введите вес числом больше нуля.";
+            return;
+        }
+
+        if (!TryParsePositive(HeightValue, out double height))
+        {
+            Result = "Введите рост числом больше нуля.";
             return;
         }
 

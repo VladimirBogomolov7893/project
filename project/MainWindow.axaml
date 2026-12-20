@@ -2,13 +2,13 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="project.MainWindow"
         x:CompileBindings="False"
+        Icon="/Assets/student.ico"
         Title="Учёт показателей студента"
         Width="600" Height="650"
         MinWidth="500" MinHeight="600"
         WindowStartupLocation="CenterScreen"
         RequestedThemeVariant="Light"
-        FontSize="14"
-        >
+        FontSize="14">
 
     <Window.Styles>
         <StyleInclude Source="/Styles/Styles1.axaml"/>
@@ -19,24 +19,17 @@
 
         <Menu Grid.Row="0">
 
-            <MenuItem Header="Действия">
-                <MenuItem Header="Рассчитать"
-                          Click="CalculateButton_Click"/>
-                <MenuItem Header="Очистить"
-                          Click="ClearButton_Click"/>
-                <Separator/>
-                <MenuItem Header="Выход"
-                          Click="Exit_Click"/>
-            </MenuItem>
+            <MenuItem Header="Операции">
 
-            <MenuItem Header="Вид">
-                <MenuItem Header="Показать / скрыть панель"
-                          Click="Toolbar_Click"/>
-                <Separator/>
-                <MenuItem Header="Обычный размер текста"
-                          Click="NormalText_Click"/>
-                <MenuItem Header="Крупный размер текста"
-                          Click="LargeText_Click"/>
+                <MenuItem Header="Рассчитать ИМТ"
+                          Click="Imt_Click"/>
+
+                <MenuItem Header="Определить категорию веса"
+                          Click="Category_Click"/>
+
+                <MenuItem Header="Рассчитать рекомендуемый вес"
+                          Click="Recommended_Click"/>
+
             </MenuItem>
 
             <MenuItem Header="Настройки"
@@ -44,26 +37,9 @@
 
         </Menu>
 
-
-        <StackPanel x:Name="Toolbar"
-                    Grid.Row="1"
-                    Orientation="Horizontal"
-                    Spacing="10"
-                    Margin="20,10">
-
-            <Button Content="Рассчитать"
-                    Click="CalculateButton_Click"/>
-
-            <Button Classes="Clear"
-                    Content="Очистить"
-                    Click="ClearButton_Click"/>
-
-        </StackPanel>
-
         <ScrollViewer Grid.Row="2">
 
-            <Grid x:Name="ContentArea"
-                  Classes="ContentGrid"
+            <Grid Classes="ContentGrid"
                   RowDefinitions="Auto,Auto,Auto">
 
                 <StackPanel Grid.Row="0"
@@ -81,7 +57,6 @@
                         <TextBox Grid.Row="0"
                                  Grid.Column="1"
                                  Text="{Binding Surname, Mode=TwoWay}"
-                                 TextChanged="Input_TextChanged"
                                  Classes="InputBox"/>
 
                         <TextBlock Grid.Row="1"
@@ -92,7 +67,6 @@
                         <TextBox Grid.Row="1"
                                  Grid.Column="1"
                                  Text="{Binding Weight, Mode=TwoWay}"
-                                 TextChanged="Input_TextChanged"
                                  Classes="InputBox"/>
 
                         <TextBlock Grid.Row="2"
@@ -103,7 +77,6 @@
                         <TextBox Grid.Row="2"
                                  Grid.Column="1"
                                  Text="{Binding HeightValue, Mode=TwoWay}"
-                                 TextChanged="Input_TextChanged"
                                  Classes="InputBox"/>
 
                     </Grid>
@@ -114,18 +87,6 @@
                 <StackPanel Grid.Row="1"
                             Classes="OperationPanel">
 
-                    <TextBlock Text="Выберите операцию:"
-                               Classes="ResultTitle"/>
-
-                    <RadioButton GroupName="Operation"
-                                 Content="Рассчитать ИМТ"
-                                 IsChecked="{Binding IsImt, Mode=TwoWay}"/>
-                    <RadioButton GroupName="Operation"
-                                 Content="Определить категорию веса"
-                                 IsChecked="{Binding IsCategory, Mode=TwoWay}"/>
-                    <RadioButton GroupName="Operation"
-                                 Content="Рассчитать рекомендуемый вес"
-                                 IsChecked="{Binding IsRecommended, Mode=TwoWay}"/>
                     <CheckBox Content="Показать пояснение к категории"
                               IsChecked="{Binding Explanation, Mode=TwoWay}"/>
 

@@ -5,17 +5,6 @@
         <Setter Property="Background" Value="#EAF2F8"/>
     </Style>
 
-    <Style Selector="StackPanel.Header">
-        <Setter Property="Background" Value="#2878D0"/>
-    </Style>
-
-    <Style Selector="TextBlock.Title">
-        <Setter Property="FontSize" Value="23"/>
-        <Setter Property="FontWeight" Value="Bold"/>
-        <Setter Property="Foreground" Value="White"/>
-        <Setter Property="HorizontalAlignment" Value="Center"/>
-    </Style>
-
     <Style Selector="Grid.ContentGrid">
         <Setter Property="Background" Value="#F4F8FC"/>
         <Setter Property="Margin" Value="20"/>
@@ -50,11 +39,6 @@
         <Setter Property="BorderBrush" Value="#2684E8"/>
     </Style>
 
-    <Style Selector="StackPanel.Buttons">
-        <Setter Property="Margin" Value="10"/>
-        <Setter Property="Spacing" Value="12"/>
-    </Style>
-
     <Style Selector="Button">
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Padding" Value="18,10"/>
@@ -71,14 +55,6 @@
 
     <Style Selector="Button:pressed /template/ ContentPresenter">
         <Setter Property="Background" Value="#16569E"/>
-    </Style>
-
-    <Style Selector="Button.Clear">
-        <Setter Property="Background" Value="#647B91"/>
-    </Style>
-
-    <Style Selector="Button.Clear:pointerover /template/ ContentPresenter">
-        <Setter Property="Background" Value="#8199B0"/>
     </Style>
 
     <Style Selector="StackPanel.ResultPanel">
@@ -108,11 +84,6 @@
     <Style Selector="StackPanel.OperationPanel">
         <Setter Property="Margin" Value="5,10"/>
         <Setter Property="Spacing" Value="7"/>
-    </Style>
-
-    <Style Selector="RadioButton">
-        <Setter Property="Foreground" Value="#26394D"/>
-        <Setter Property="Margin" Value="3"/>
     </Style>
 
     <Style Selector="CheckBox">
@@ -152,10 +123,6 @@
     </Style>
 
     <Style Selector="Window.Dark TextBlock.ResultText">
-        <Setter Property="Foreground" Value="White"/>
-    </Style>
-
-    <Style Selector="Window.Dark RadioButton">
         <Setter Property="Foreground" Value="White"/>
     </Style>
 

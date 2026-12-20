@@ -25,7 +25,9 @@ public partial class SettingsWindow : Window
         IsDarkTheme = window.RequestedThemeVariant == ThemeVariant.Dark;
         RequestedThemeVariant = window.RequestedThemeVariant;
 
-        ThemeBox.SelectedIndex = IsDarkTheme ? 1 : 0;
+        LightRadio.IsChecked = !IsDarkTheme;
+        DarkRadio.IsChecked = IsDarkTheme;
+
         DataContext = this;
     }
 
@@ -39,7 +41,7 @@ public partial class SettingsWindow : Window
         }
 
         WidthValue = width;
-        IsDarkTheme = ThemeBox.SelectedIndex == 1;
+        IsDarkTheme = DarkRadio.IsChecked == true;
         IsApplied = true;
         Close();
     }

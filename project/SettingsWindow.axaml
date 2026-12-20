@@ -19,11 +19,18 @@
 
         <TextBlock Text="Тема оформления:"/>
 
-        <ComboBox x:Name="ThemeBox"
-                  HorizontalAlignment="Stretch">
-            <ComboBoxItem Content="Светлая"/>
-            <ComboBoxItem Content="Тёмная"/>
-        </ComboBox>
+        <StackPanel Orientation="Horizontal" Spacing="15">
+
+            <RadioButton x:Name="LightRadio"
+                         GroupName="Theme"
+                         Content="Светлая"
+                         IsChecked="True"/>
+
+            <RadioButton x:Name="DarkRadio"
+                         GroupName="Theme"
+                         Content="Тёмная"/>
+
+        </StackPanel>    
 
         <StackPanel Orientation="Horizontal"
                     Spacing="10">
