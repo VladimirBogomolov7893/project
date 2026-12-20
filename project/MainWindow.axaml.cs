@@ -1,51 +1,274 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Globalization;
+using System.IO;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Styling;
 
 namespace project;
 
-public partial class MainWindow : Window
+public partial class MainWindow : Window, INotifyPropertyChanged
 {
+    public new event PropertyChangedEventHandler? PropertyChanged;
+
+    private void OnPropertyChanged(string? propertyName = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+
+    private string _surname = "";
+    private string _weight = "";
+    private string _heightValue = "";
+    private bool _isImt = true;
+    private bool _isCategory;
+    private bool _isRecommended;
+    private bool _explanation;
+    private string _result = "Здесь появится результат расчёта.";
+
+    public string Surname
+    {
+        get => _surname;
+        set
+        {
+            if (_surname != value)
+            {
+                _surname = value;
+                OnPropertyChanged(nameof(Surname));
+                AutoCalculate();
+            }
+        }
+    }
+
+    public string Weight
+    {
+        get => _weight;
+        set
+        {
+            if (_weight != value)
+            {
+                _weight = value;
+                OnPropertyChanged(nameof(Weight));
+                AutoCalculate();
+            }
+        }
+    }
+
+    public string HeightValue
+    {
+        get => _heightValue;
+        set
+        {
+            if (_heightValue != value)
+            {
+                _heightValue = value;
+                OnPropertyChanged(nameof(HeightValue));
+                AutoCalculate();
+            }
+        }
+    }
+
+    public bool IsImt
+    {
+        get => _isImt;
+        set
+        {
+            if (_isImt != value)
+            {
+                _isImt = value;
+                OnPropertyChanged(nameof(IsImt));
+                AutoCalculate();
+            }
+        }
+    }
+
+    public bool IsCategory
+    {
+        get => _isCategory;
+        set
+        {
+            if (_isCategory != value)
+            {
+                _isCategory = value;
+                OnPropertyChanged(nameof(IsCategory));
+                AutoCalculate();
+            }
+        }
+    }
+
+    public bool IsRecommended
+    {
+        get => _isRecommended;
+        set
+        {
+            if (_isRecommended != value)
+            {
+                _isRecommended = value;
+                OnPropertyChanged(nameof(IsRecommended));
+                AutoCalculate();
+            }
+        }
+    }
+
+    public bool Explanation
+    {
+        get => _explanation;
+        set
+        {
+            if (_explanation != value)
+            {
+                _explanation = value;
+                OnPropertyChanged(nameof(Explanation));
+                AutoCalculate();
+            }
+        }
+    }
+
+    public string Result
+    {
+        get => _result;
+        set
+        {
+            if (_result != value)
+            {
+                _result = value;
+                OnPropertyChanged(nameof(Result));
+            }
+        }
+    }
+
     public MainWindow()
     {
         InitializeComponent();
+        LoadSettings();
+        DataContext = this;
     }
 
-    // Очистка полей
-    private void ClearButton_Click(object? sender, RoutedEventArgs e)
+    private void LoadSettings()
     {
-        SurnameBox.Text = "";
-        WeightBox.Text = "";
-        HeightBox.Text = "";
+        if (!File.Exists("settings.txt"))
+            return;
 
-        ImtRadio.IsChecked = true;
-        ExplanationCheck.IsChecked = false;
+        string[] lines = File.ReadAllLines("settings.txt");
 
-        ResultText.Text = "Здесь появится результат расчёта.";
+        if (lines.Length < 2)
+            return;
+
+        if (double.TryParse(lines[0],
+            CultureInfo.InvariantCulture, out double width)
+            && width >= 500 && width <= 1920)
+        {
+            Width = width;
+        }
+
+        if (lines[1] == "Dark")
+            RequestedThemeVariant = ThemeVariant.Dark;
+        else if (lines[1] == "Light")
+            RequestedThemeVariant = ThemeVariant.Light;
     }
 
-    // Выполнение расчёта
+    private void SaveSettings(double width, bool isDarkTheme)
+    {
+        string theme = isDarkTheme ? "Dark" : "Light";
+
+        File.WriteAllLines("settings.txt", new string[]
+        {
+        width.ToString(CultureInfo.InvariantCulture),
+        theme
+        });
+    }
+
+    private void Input_TextChanged(object? sender, TextChangedEventArgs e)
+    {
+        AutoCalculate();
+    }
+
     private void CalculateButton_Click(object? sender, RoutedEventArgs e)
     {
-        string surname = SurnameBox.Text ?? "";
+        PerformCalculation();
+    }
 
-        if (string.IsNullOrWhiteSpace(surname))
+    private void ClearButton_Click(object? sender, RoutedEventArgs e)
+    {
+        Surname = "";
+        Weight = "";
+        HeightValue = "";
+        IsImt = true;
+        IsCategory = false;
+        IsRecommended = false;
+        Explanation = false;
+        Result = "Здесь появится результат расчёта.";
+    }
+
+    private void Exit_Click(object? sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
+    private void Toolbar_Click(object? sender, RoutedEventArgs e)
+    {
+        Toolbar.IsVisible = !Toolbar.IsVisible;
+    }
+
+    private void NormalText_Click(object? sender, RoutedEventArgs e)
+    {
+        FontSize = 14;
+    }
+
+    private void LargeText_Click(object? sender, RoutedEventArgs e)
+    {
+        FontSize = 18;
+    }
+
+    private async void Settings_Click(object? sender, RoutedEventArgs e)
+    {
+        SettingsWindow settings = new SettingsWindow(this);
+        await settings.ShowDialog(this);
+
+        if (!settings.IsApplied)
+            return;
+
+        Width = settings.WidthValue;
+        RequestedThemeVariant = settings.IsDarkTheme
+            ? ThemeVariant.Dark
+            : ThemeVariant.Light;
+
+        SaveSettings(settings.WidthValue, settings.IsDarkTheme);
+    }
+
+
+    private void AutoCalculate()
+    {
+        if (string.IsNullOrWhiteSpace(Surname) || 
+            string.IsNullOrWhiteSpace(Weight) || 
+            string.IsNullOrWhiteSpace(HeightValue))
         {
-            ResultText.Text = "Введите фамилию студента.";
             return;
         }
 
-        if (!TryPositive(WeightBox.Text, out double weight))
+        if (!double.TryParse(Weight, out double weight) ||
+            !double.TryParse(HeightValue, out double height) ||
+            weight <= 0 || height <= 0)
         {
-            ResultText.Text = "Введите корректный положительный вес.";
             return;
         }
 
-        if (!TryPositive(HeightBox.Text, out double height))
+        PerformCalculation();
+    }
+
+    private void PerformCalculation()
+    {
+        if (string.IsNullOrWhiteSpace(Surname))
         {
-            ResultText.Text = "Введите корректный положительный рост.";
+            Result = "Введите фамилию студента.";
+            return;
+        }
+
+        if (!double.TryParse(Weight, out double weight) ||
+            !double.TryParse(HeightValue, out double height) ||
+            weight <= 0 || height <= 0)
+        {
+            Result = "Введите правильный вес и рост.";
             return;
         }
 
@@ -55,93 +278,31 @@ public partial class MainWindow : Window
         string category;
 
         if (imt < 18.5)
-            category = "Недостаточная масса тела";
+            category = "Недостаточный вес";
         else if (imt < 25)
-            category = "Нормальная масса тела";
+            category = "Нормальный вес";
         else if (imt < 30)
-            category = "Избыточная масса тела";
+            category = "Избыточный вес";
         else
             category = "Ожирение";
 
-        double recommendedWeight = 22 * heightM * heightM;
-
-        // Расчёт ИМТ
-        if (ImtRadio.IsChecked == true)
+        if (IsImt)
         {
-            ResultText.Text =
-                $"Студент: {surname}\n" +
-                $"Индекс массы тела: {imt:F2}";
+            Result = $"{Surname}\nИМТ: {imt:F2}";
+        }
+        else if (IsCategory)
+        {
+            Result = $"{Surname}\nКатегория: {category}";
+        }
+        else if (IsRecommended)
+        {
+            double recommended = 22 * heightM * heightM;
+            Result = $"{Surname}\nРекомендуемый вес: {recommended:F2} кг";
         }
 
-        // Определение категории веса
-        else if (CategoryRadio.IsChecked == true)
+        if (Explanation)
         {
-            ResultText.Text =
-                $"Студент: {surname}\n" +
-                $"ИМТ: {imt:F2}\n" +
-                $"Категория: {category}";
-
-            if (ExplanationCheck.IsChecked == true)
-            {
-                ResultText.Text +=
-                    "\n\nКатегория определяется по значению ИМТ.";
-            }
+            Result += $"\nКатегория веса: {category}";
         }
-
-        // Расчёт рекомендуемого веса
-        else if (RecommendedRadio.IsChecked == true)
-        {
-            ResultText.Text =
-                $"Студент: {surname}\n" +
-                $"Рекомендуемый вес: {recommendedWeight:F2} кг";
-        }
-    }
-
-    // Проверка числовых данных
-    private static bool TryPositive(string? text, out double value)
-    {
-        return double.TryParse(
-            text?.Replace(',', '.'),
-            NumberStyles.Float,
-            CultureInfo.InvariantCulture,
-            out value)
-            && double.IsFinite(value)
-            && value > 0;
-    }
-
-    // Выход из программы
-    private void Exit_Click(object? sender, RoutedEventArgs e)
-    {
-        Close();
-    }
-
-    // Показать или скрыть панель инструментов
-    private void Toolbar_Click(object? sender, RoutedEventArgs e)
-    {
-        Toolbar.IsVisible = !Toolbar.IsVisible;
-    }
-
-    // Обычный размер текста
-    private void NormalText_Click(object? sender, RoutedEventArgs e)
-    {
-        FontSize = 14;
-    }
-
-    // Крупный размер текста
-    private void LargeText_Click(object? sender, RoutedEventArgs e)
-    {
-        FontSize = 18;
-    }
-
-    // Светлая тема
-    private void LightTheme_Click(object? sender, RoutedEventArgs e)
-    {
-        RequestedThemeVariant = ThemeVariant.Light;
-    }
-
-    // Тёмная тема
-    private void DarkTheme_Click(object? sender, RoutedEventArgs e)
-    {
-        RequestedThemeVariant = ThemeVariant.Dark;
     }
 }

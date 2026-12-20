@@ -1,65 +1,49 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="project.MainWindow"
+        x:CompileBindings="False"
         Title="Учёт показателей студента"
         Width="600" Height="650"
         MinWidth="500" MinHeight="600"
         WindowStartupLocation="CenterScreen"
         RequestedThemeVariant="Light"
-        FontSize="14">
+        FontSize="14"
+        >
 
     <Window.Styles>
         <StyleInclude Source="/Styles/Styles1.axaml"/>
     </Window.Styles>
 
     <Grid Classes="MainGrid"
-      RowDefinitions="Auto,Auto,*">
+          RowDefinitions="Auto,Auto,*">
 
         <Menu Grid.Row="0">
 
             <MenuItem Header="Действия">
-
                 <MenuItem Header="Рассчитать"
                           Click="CalculateButton_Click"/>
-
                 <MenuItem Header="Очистить"
                           Click="ClearButton_Click"/>
-
                 <Separator/>
-
                 <MenuItem Header="Выход"
                           Click="Exit_Click"/>
-
             </MenuItem>
 
             <MenuItem Header="Вид">
-
                 <MenuItem Header="Показать / скрыть панель"
                           Click="Toolbar_Click"/>
-
                 <Separator/>
-
                 <MenuItem Header="Обычный размер текста"
                           Click="NormalText_Click"/>
-
                 <MenuItem Header="Крупный размер текста"
                           Click="LargeText_Click"/>
-
             </MenuItem>
 
-            <MenuItem Header="Настройки">
-
-                <MenuItem Header="Светлая тема"
-                          Click="LightTheme_Click"/>
-
-                <MenuItem Header="Тёмная тема"
-                          Click="DarkTheme_Click"/>
-
-            </MenuItem>
+            <MenuItem Header="Настройки"
+                      Click="Settings_Click"/>
 
         </Menu>
 
-        <!-- Панель инструментов -->
 
         <StackPanel x:Name="Toolbar"
                     Grid.Row="1"
@@ -76,15 +60,11 @@
 
         </StackPanel>
 
-        <!-- Основная часть окна -->
-
         <ScrollViewer Grid.Row="2">
 
             <Grid x:Name="ContentArea"
                   Classes="ContentGrid"
                   RowDefinitions="Auto,Auto,Auto">
-
-                <!-- Ввод данных -->
 
                 <StackPanel Grid.Row="0"
                             Classes="InputPanel">
@@ -98,9 +78,10 @@
                                    Text="Фамилия студента:"
                                    Classes="InputLabel"/>
 
-                        <TextBox x:Name="SurnameBox"
-                                 Grid.Row="0"
+                        <TextBox Grid.Row="0"
                                  Grid.Column="1"
+                                 Text="{Binding Surname, Mode=TwoWay}"
+                                 TextChanged="Input_TextChanged"
                                  Classes="InputBox"/>
 
                         <TextBlock Grid.Row="1"
@@ -108,9 +89,10 @@
                                    Text="Вес, кг:"
                                    Classes="InputLabel"/>
 
-                        <TextBox x:Name="WeightBox"
-                                 Grid.Row="1"
+                        <TextBox Grid.Row="1"
                                  Grid.Column="1"
+                                 Text="{Binding Weight, Mode=TwoWay}"
+                                 TextChanged="Input_TextChanged"
                                  Classes="InputBox"/>
 
                         <TextBlock Grid.Row="2"
@@ -118,16 +100,16 @@
                                    Text="Рост, см:"
                                    Classes="InputLabel"/>
 
-                        <TextBox x:Name="HeightBox"
-                                 Grid.Row="2"
+                        <TextBox Grid.Row="2"
                                  Grid.Column="1"
+                                 Text="{Binding HeightValue, Mode=TwoWay}"
+                                 TextChanged="Input_TextChanged"
                                  Classes="InputBox"/>
 
                     </Grid>
 
                 </StackPanel>
 
-                <!-- Выбор операции -->
 
                 <StackPanel Grid.Row="1"
                             Classes="OperationPanel">
@@ -135,25 +117,20 @@
                     <TextBlock Text="Выберите операцию:"
                                Classes="ResultTitle"/>
 
-                    <RadioButton x:Name="ImtRadio"
-                                 GroupName="Operation"
+                    <RadioButton GroupName="Operation"
                                  Content="Рассчитать ИМТ"
-                                 IsChecked="True"/>
-
-                    <RadioButton x:Name="CategoryRadio"
-                                 GroupName="Operation"
-                                 Content="Определить категорию веса"/>
-
-                    <RadioButton x:Name="RecommendedRadio"
-                                 GroupName="Operation"
-                                 Content="Рассчитать рекомендуемый вес"/>
-
-                    <CheckBox x:Name="ExplanationCheck"
-                              Content="Показать пояснение к категории"/>
+                                 IsChecked="{Binding IsImt, Mode=TwoWay}"/>
+                    <RadioButton GroupName="Operation"
+                                 Content="Определить категорию веса"
+                                 IsChecked="{Binding IsCategory, Mode=TwoWay}"/>
+                    <RadioButton GroupName="Operation"
+                                 Content="Рассчитать рекомендуемый вес"
+                                 IsChecked="{Binding IsRecommended, Mode=TwoWay}"/>
+                    <CheckBox Content="Показать пояснение к категории"
+                              IsChecked="{Binding Explanation, Mode=TwoWay}"/>
 
                 </StackPanel>
 
-                <!-- Результат -->
 
                 <StackPanel Grid.Row="2"
                             Classes="ResultPanel">
@@ -163,8 +140,7 @@
 
                     <Border Classes="ResultBorder">
 
-                        <TextBlock x:Name="ResultText"
-                                   Text="Здесь появится результат расчёта."
+                        <TextBlock Text="{Binding Result}"
                                    Classes="ResultText"/>
 
                     </Border>

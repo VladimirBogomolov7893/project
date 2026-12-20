@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="project.SettingsWindow"
+        x:CompileBindings="False"
+        Title="Настройки"
+        Width="350" Height="280"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+    <StackPanel Margin="20" Spacing="12">
+
+        <TextBlock Text="Настройки приложения"
+                   FontSize="20"
+                   FontWeight="Bold"/>
+
+        <TextBlock Text="Ширина окна:"/>
+
+        <TextBox Text="{Binding WindowWidth, Mode=TwoWay}"/>
+
+        <TextBlock Text="Тема оформления:"/>
+
+        <ComboBox x:Name="ThemeBox"
+                  HorizontalAlignment="Stretch">
+            <ComboBoxItem Content="Светлая"/>
+            <ComboBoxItem Content="Тёмная"/>
+        </ComboBox>
+
+        <StackPanel Orientation="Horizontal"
+                    Spacing="10">
+
+            <Button Content="Применить"
+                    Click="Apply_Click"/>
+
+            <Button Content="Отмена"
+                    Click="Cancel_Click"/>
+
+        </StackPanel>
+
+    </StackPanel>
+
+</Window>

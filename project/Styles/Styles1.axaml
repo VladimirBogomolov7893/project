@@ -120,8 +120,6 @@
         <Setter Property="Margin" Value="3"/>
     </Style>
 
-    <!-- Тёмная тема -->
-
     <Style Selector="Window.Dark Grid.MainGrid">
         <Setter Property="Background" Value="#17212B"/>
     </Style>
